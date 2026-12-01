@@ -149,3 +149,8 @@ a.vv-site{text-decoration:none}
 /* 服务目录组件：不加载外部资源。 */
 .vv-top .wrap{flex-wrap:wrap;gap:12px}.all-services{white-space:nowrap}.service-search{position:relative}.service-search summary{cursor:pointer;white-space:nowrap}.service-search form{position:absolute;right:0;top:100%;z-index:30;width:min(300px,86vw);padding:16px;background:var(--bg);border:1px solid var(--accent);border-radius:8px;box-shadow:0 8px 24px #0002}.service-search input{width:100%;box-sizing:border-box;padding:8px;margin:8px 0}.licensees{padding:12px 20px}.licensee{font-size:1rem;line-height:1.7}.licensee.rcic{font-size:.9rem}.mobile-service-bar{display:none}.mobile-service-bar[hidden]{display:none!important}
 @media(max-width:719px){body{padding-bottom:56px}.vv-top .vv-site{flex:1;min-width:130px}.service-search{position:static}.service-search form{right:16px;top:auto}.mobile-service-bar{display:flex;position:fixed;bottom:0;left:0;right:0;height:52px;z-index:40;background:var(--bg);border-top:1px solid var(--accent);box-shadow:0 -3px 15px #0001}.mobile-service-bar a{flex:1;display:flex;align-items:center;justify-content:center;text-decoration:none}.mobile-service-bar a:last-child{background:var(--accent);color:var(--accent-ink)}}
+/* 英文正文（lang_layer 生成的 .l-en）：整页铺满、首屏标题沿用本站样式；中英对照时不重复页首页脚 */
+div.l-en.lang-english:has(.lang-translation){max-width:none;padding:0}
+.lang-translation>.lang-h1:first-child{display:none}
+.hero .lang-h1{margin:0 0 14px;font-size:clamp(1.8rem,5.2vw,2.7rem);line-height:1.2;color:inherit}
+html[data-lang="both"] .l-en .vv-top,html[data-lang="both"] .l-en .vv-foot,html[data-lang="both"] .l-en .contact{display:none}

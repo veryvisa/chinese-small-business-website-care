@@ -32,6 +32,7 @@
   Array.prototype.forEach.call(forms, function (f) {
     var msg = f.querySelector('.form-msg');
     var btn = f.querySelector('button[type=submit]');
+    var en = !!f.closest('.l-en'); // 英文正文里的表单，提示也用英文
     function set(name, v) { var el = f.querySelector('[name="' + name + '"]'); if (el) el.value = v; }
     set('page', location.href.split('#')[0]);
     set('referrer', document.referrer || '');
@@ -50,7 +51,7 @@
       Array.prototype.forEach.call(f.elements, function (el) {
         if (el.name && el.type !== 'submit') data[el.name] = el.value;
       });
-      btn.disabled = true; var old = btn.textContent; btn.textContent = '正在发送…';
+      btn.disabled = true; var old = btn.textContent; btn.textContent = en ? 'Sending…' : '正在发送…';
       msg.className = 'form-msg'; msg.textContent = '';
       fetch(f.getAttribute('action'), {
         method: 'POST',
@@ -61,14 +62,14 @@
           var good = res.ok && (res.j.success === true || res.j.success === 'true');
           if (!good) throw new Error((res.j && res.j.message) || 'send failed');
           msg.className = 'form-msg ok';
-          msg.textContent = '已收到。我们一般在 1–2 个工作日内以邮件回复；如未收到，请查看垃圾邮件箱。';
+          msg.textContent = en ? 'Received. We usually reply by email within 1–2 business days; if nothing arrives, please check your junk folder.' : '已收到。我们一般在 1–2 个工作日内以邮件回复；如未收到，请查看垃圾邮件箱。';
           f.reset();
           if (window.gtag) { try { gtag('event', 'generate_lead'); } catch (e) {} }
         })
         .catch(function () {
           msg.className = 'form-msg err';
           var mail = f.getAttribute('data-mailto');
-          msg.innerHTML = '发送未成功（可能是网络或浏览器插件拦截）。请改用 <a href="' + mail + '">电子邮件</a>，将上述内容粘贴发送。';
+          msg.innerHTML = en ? 'The message was not sent (a network problem or a browser extension may have blocked it). Please use <a href="' + mail + '">email</a> instead and paste in what you wrote.' : '发送未成功（可能是网络或浏览器插件拦截）。请改用 <a href="' + mail + '">电子邮件</a>，将上述内容粘贴发送。';
         })
         .then(function () { btn.disabled = false; btn.textContent = old; });
     });
